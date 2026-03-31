@@ -8,6 +8,7 @@ import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as path from 'path';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
+import * as iam from 'aws-cdk-lib/aws-iam';
 
 export class WallStreetAppStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -60,6 +61,13 @@ export class WallStreetAppStack extends cdk.Stack {
         PORTFOLIO_TABLE_NAME: portfolioTable.tableName
       }
     });
+
+    processOrderFn.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['events:PutEvents'],
+        resources: ['*'],
+      })
+    );
 
     const auditOrderEventFn = new lambda.Function(this, 'AuditOrderEventFn', {
       runtime: lambda.Runtime.NODEJS_24_X,

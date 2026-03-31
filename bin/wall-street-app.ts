@@ -5,8 +5,8 @@ import { WallStreetAppStack } from '../lib/wall-street-app-stack';
 const app = new cdk.App();
 new WallStreetAppStack(app, 'WallStreetAppStack', {
   env: {
-    account: "692168622498",
-    region: "us-east-1",
+    account: "ENVIRONMENT_VARIABLE",
+    region: "ENVIRONMENT_VARIABLE"
   }
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,
